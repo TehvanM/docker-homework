@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  api:
+    volumes:
+      - ./api:/app
+      - /app/node_modules
+    environment:
+      NODE_ENV: development
+      DB_PASSWORD: ${DB_PASSWORD}
+    command: sh -c "npm install && node server.js"
+    ports:
+      - "3000:3000"
+    networks:
+      - backend
+      - frontend
+
+  frontend:
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    environment:
+      NODE_ENV: development
+    ports:
+      - "80:80"
+    networks:
+      - frontend
+
+networks:
+  frontend:
+  backend:
